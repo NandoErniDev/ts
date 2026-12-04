@@ -239,7 +239,7 @@
       facts +
       "</div></section>";
 
-    var stopsHtml = '<section class="stops" id="stops" data-reveal>' +
+    var stopsHtml = '<section class="wrap stops" id="stops" data-reveal>' +
       stops.map(function (s, i) { return mkStop(trip, i, layoutFor(trip, i)); }).join("") +
       "</section>";
 
