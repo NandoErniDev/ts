@@ -120,8 +120,19 @@ ul, ol { padding: 0; list-style: none; }
   isolation: isolate;
 }
 .opener-media { position: absolute; inset: 0; z-index: -1; }
+.opener-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, .04) 0%, rgba(8, 8, 8, .22) 45%, rgba(8, 8, 8, .82) 100%);
+}
 .opener-media img { width: 100%; height: 100%; object-fit: cover; }
-.opener-copy { position: relative; padding: clamp(72px, 10vw, 120px) var(--gutter) clamp(48px, 7vw, 90px); max-width: var(--max); }
+.opener-copy {
+  position: relative; color: #fff;
+  padding: clamp(72px, 10vw, 120px) var(--gutter) clamp(48px, 7vw, 90px);
+  max-width: var(--max);
+}
+.opener-copy .opener-title { color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, .45); }
+.opener-copy .kicker, .opener-copy .meta, .opener-copy .scroll-hint { color: rgba(255, 255, 255, .78); }
+.opener-copy .lede { color: rgba(255, 255, 255, .9); }
 .opener-title {
   margin-top: 18px;
   font-size: clamp(52px, 9vw, 116px);
@@ -225,6 +236,9 @@ body[data-trip="europareise-4"] .opener-title { font-family: var(--font-serif); 
 [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* J. Responsive ----------------------------------------------------------- */
+@media (min-width: 901px) {
+  .menu-btn { display: none; }
+}
 @media (max-width: 900px) {
   .nav ul { display: none; }
   .stop--split { grid-template-columns: 1fr; }
@@ -249,8 +263,25 @@ body[data-trip="europareise-4"] .opener-title { font-family: var(--font-serif); 
 }
 
 /* K. Hub ------------------------------------------------------------------ */
-.hub-hero { padding: clamp(64px, 9vw, 120px) 0; }
-.hub-grid { display: grid; gap: clamp(24px, 4vw, 40px); margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.hub-hero {
+  position: relative; isolation: isolate;
+  display: flex; align-items: flex-end;
+  min-height: min(92vh, 820px);
+  overflow: hidden;
+  color: #fff;
+}
+.hub-hero-media { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: repeat(4, 1fr); }
+.hub-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hub-hero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 8, .05) 0%, rgba(8, 8, 8, .3) 45%, rgb(8, 8, 8, .84) 100%);
+}
+.hub-hero-inner { padding-top: clamp(72px, 10vw, 120px); padding-bottom: clamp(48px, 7vw, 90px); }
+.hub-hero .opener-title { color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, .45); }
+.hub-hero .kicker, .hub-hero .scroll-hint { color: rgba(255, 255, 255, .75); }
+.hub-hero .lede { color: rgba(255, 255, 255, .9); }
+.hub-picker { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(64px, 9vw, 120px); }
+.hub-grid { display: grid; gap: clamp(24px, 4vw, 40px); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .hub-card {
   display: block; text-decoration: none;
   border: 1px solid var(--line); border-radius: var(--r-lg);
@@ -261,3 +292,6 @@ body[data-trip="europareise-4"] .opener-title { font-family: var(--font-serif); 
 .hub-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .hub-card h3 { margin-top: 14px; font-size: 22px; letter-spacing: -.02em; }
 .hub-card p { margin-top: 4px; }
+@media (max-width: 700px) {
+  .hub-hero-media { grid-template-columns: repeat(2, 1fr); }
+}
