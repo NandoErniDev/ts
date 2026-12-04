@@ -19,11 +19,7 @@ jobs:
       - name: Unpack compressed sources
         run: |
           if [ -f js/_sync/trips-data.js.gz ]; then
-            python3 - <<'PY2'
-            import base64, gzip
-            raw = base64.b64decode(open('js/_sync/trips-data.js.gz','rb').read())
-            open('js/trips-data.js','wb').write(gzip.decompress(raw))
-            PY2
+            python3 -c "import base64,gzip; open('js/trips-data.js','wb').write(gzip.decompress(base64.b64decode(open('js/_sync/trips-data.js.gz','rb').read())))"
             rm -rf js/_sync
           fi
       - name: Download media and GSAP assets from naerdev.ch
