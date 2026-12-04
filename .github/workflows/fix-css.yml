@@ -1,0 +1,27 @@
+name: fix-css
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-css.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fix image sizing and gradient color
+        run: |
+          set -euo pipefail
+          sed -i 's/img { display: block; max-width: 100%; }/img { display: block; max-width: 100%; height: auto; }/' css/style.css
+          sed -i 's/rgb(8, 8, 8, .84)/rgba(8, 8, 8, .84)/' css/style.css
+          grep -q 'height: auto' css/style.css
+          rm -f .github/workflows/fix-css.yml
+          git config user.name "site-sync"
+          git config user.email "site-sync@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 1
+          git commit -m "Keep stop images at their natural aspect ratio"
+          git push
