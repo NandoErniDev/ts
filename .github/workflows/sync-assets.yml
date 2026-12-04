@@ -1,0 +1,55 @@
+name: sync-assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-assets.yml'
+permissions:
+  contents: write
+concurrency:
+  group: sync-assets
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download media and GSAP assets from naerdev.ch
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.request
+          src = open('js/trips-data.js', encoding='utf-8').read()
+          data = json.loads(src[src.index('{'):src.rindex('}')+1])
+          paths = []
+          for t in data['trips']:
+              paths.append(f"images/travel/{t['id']}/{t.get('cover','cover.jpg')}")
+              for s in t.get('stops', []):
+                  if s.get('folder'):
+                      paths.append(f"images/travel/{t['id']}/{s['folder']}/01.jpg")
+          paths += ['vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js']
+          failed = 0
+          for p in paths:
+              os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
+              try:
+                  with urllib.request.urlopen('https://naerdev.ch/' + p, timeout=60) as r:
+                      blob = r.read()
+                  if r.status != 200:
+                      raise RuntimeError(f'HTTP {r.status}')
+                  with open(p, 'wb') as f:
+                      f.write(blob)
+              except Exception as e:
+                  failed += 1
+                  print('FAIL', p, e)
+          print(f'paths={len(paths)} failed={failed}')
+          PY
+      - name: Commit synced assets
+        run: |
+          git config user.name "asset-sync"
+          git config user.email "asset-sync@users.noreply.github.com"
+          git add images vendor
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Sync images and GSAP vendor files from naerdev.ch"
+          git push
