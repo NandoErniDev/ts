@@ -18,15 +18,19 @@ jobs:
           ref: main
       - name: Unpack compressed sources
         run: |
-          if [ -f js/_sync/trips-data.js.gz ]; then
-            python3 -c "import gzip; open('js/trips-data.js','wb').write(gzip.decompress(open('js/_sync/trips-data.js.gz','rb').read()))"
-            rm -rf js/_sync
-          fi
+          python3 - <<'PY'
+          import gzip, pathlib
+          for f in sorted(pathlib.Path('js/_sync').glob('*.js.gz')):
+              out = pathlib.Path('js') / f.name[:-3]
+              out.write_bytes(gzip.decompress(f.read_bytes()))
+              print('unpacked', out, out.stat().st_size)
+          PY
+          rm -rf js/_sync
       - name: Download media and GSAP assets from naerdev.ch
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import json, os, urllib.request
+          python3 - <<'PY' > /tmp/paths.txt
+          import json
           src = open('js/trips-data.js', encoding='utf-8').read()
           data = json.loads(src[src.index('{'):src.rindex('}')+1])
           paths = []
@@ -36,21 +40,21 @@ jobs:
                   if s.get('folder'):
                       paths.append(f"images/travel/{t['id']}/{s['folder']}/01.jpg")
           paths += ['vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js']
-          failed = 0
-          for p in paths:
-              os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
-              try:
-                  with urllib.request.urlopen('https://naerdev.ch/' + p, timeout=60) as r:
-                      blob = r.read()
-                  if r.status != 200:
-                      raise RuntimeError(f'HTTP {r.status}')
-                  with open(p, 'wb') as f:
-                      f.write(blob)
-              except Exception as e:
-                  failed += 1
-                  print('FAIL', p, e)
-          print(f'paths={len(paths)} failed={failed}')
+          print('\n'.join(paths))
           PY
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+          fail=0
+          while IFS= read -r p; do
+            if [ -z "$p" ]; then continue; fi
+            mkdir -p "$(dirname "$p")"
+            if ! curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -A "$UA" -e "https://naerdev.ch/" -o "$p" "https://naerdev.ch/$p"; then
+              echo "FAIL $p"
+              rm -f "$p"
+              fail=1
+            fi
+          done < /tmp/paths.txt
+          echo "files=$(find images vendor -type f | wc -l) failed=$fail"
+          if [ "$fail" != "0" ]; then exit 1; fi
       - name: Commit synced assets
         run: |
           git config user.name "asset-sync"
