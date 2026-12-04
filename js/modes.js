@@ -8,19 +8,27 @@
   if (!ST) return;
   var gsap = window.gsap;
 
+  function currentTrip() {
+    var id = document.body ? document.body.getAttribute("data-trip") : null;
+    if (!id) {
+      var m = /([?&])trip=([a-z0-9-]+)/.exec(window.location.search);
+      if (m) id = m[2];
+    }
+    if (!id) return null;
+    var trips = (window.TRIPS_DATA && window.TRIPS_DATA.trips) || [];
+    return trips.filter(function (t) { return t.id === id; })[0] || null;
+  }
+
   function jumpToCountry(cc) {
     if (!cc) return;
-    var trips = (window.TRIPS_DATA && window.TRIPS_DATA.trips) || [];
-    for (var i = 0; i < trips.length; i++) {
-      var t = trips[i];
-      var stops = t.stops || [];
-      for (var j = 0; j < stops.length; j++) {
-        if (stops[j].country === cc) {
-          var el = document.querySelector('.stop[data-stop-index="' + j + '"]');
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-            return;
-          }
+    var trip = currentTrip();
+    var stops = (trip && trip.stops) || [];
+    for (var j = 0; j < stops.length; j++) {
+      if (stops[j].country === cc) {
+        var el = document.querySelector('.stop[data-stop-index="' + j + '"]');
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
         }
       }
     }
@@ -42,6 +50,8 @@
     var circles = map.querySelectorAll("circle");
     circles.forEach(function (c) {
       c.style.cursor = "pointer";
+      if (c.getAttribute("data-wired")) return;
+      c.setAttribute("data-wired", "1");
       c.addEventListener("click", function () {
         jumpToCountry(c.getAttribute("data-cc"));
       });
@@ -53,26 +63,27 @@
     if (!map) return;
     var path = map.querySelector("path");
     if (path) {
-      gsap.set(path, { opacity: 0 });
-      var pt = gsap.to(path, { opacity: 1, duration: 1, ease: "none" });
-      ST.create(pt, { scrub: true, trigger: map, start: "top bottom", end: "bottom top" });
+      gsap.fromTo(path, { opacity: 0 }, {
+        opacity: 1, ease: "none",
+        scrollTrigger: { trigger: map, start: "top bottom", end: "bottom top", scrub: true }
+      });
     }
-    var circles = map.querySelectorAll("circle");
-    circles.forEach(function (c) {
-      gsap.set(c, { opacity: 0, scale: 0.4 });
-      var ct = gsap.to(c, { opacity: 1, scale: 1, duration: 1, ease: "none" });
-      ST.create(ct, { scrub: true, trigger: map, start: "top bottom", end: "bottom top" });
+    map.querySelectorAll("circle").forEach(function (c) {
+      gsap.fromTo(c, { opacity: 0, scale: 0.4 }, {
+        opacity: 1, scale: 1, ease: "none",
+        scrollTrigger: { trigger: map, start: "top bottom", end: "bottom top", scrub: true }
+      });
     });
-    wireMapCircles();
   }
 
-  function scrubImageEffect(selector, startVars, endVars) {
-    var els = document.querySelectorAll(selector);
-    els.forEach(function (el) {
-      gsap.set(el, startVars);
-      var t = gsap.to(el, endVars, { duration: 1, ease: "none" });
-      var stopEl = el.closest(".stop");
-      ST.create(t, { scrub: true, trigger: stopEl, start: "top top", end: "bottom bottom" });
+  function scrubImageEffect(selector, fromVars, toVars) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      var stopEl = el.closest(".stop") || el;
+      var vars = {};
+      Object.keys(toVars).forEach(function (k) { vars[k] = toVars[k]; });
+      vars.ease = "none";
+      vars.scrollTrigger = { trigger: stopEl, start: "top bottom", end: "bottom top", scrub: true };
+      gsap.fromTo(el, fromVars, vars);
     });
   }
 
@@ -86,16 +97,8 @@
 
   function initTrip() {
     wireRouteItems();
-    var map = document.getElementById("map");
-    if (map) wireMapCircles();
-    var tripId = document.body ? document.body.getAttribute("data-trip") : null;
-    if (!tripId && window.TRIPS_DATA) {
-      var m = /([?&])trip=([a-z0-9-]+)/.exec(window.location.search);
-      if (m) tripId = m[2];
-    }
-    if (!tripId || !window.TRIPS_DATA) return;
-    var trips = window.TRIPS_DATA.trips || [];
-    var trip = trips.filter(function (t) { return t.id === tripId; })[0];
+    if (document.getElementById("map")) wireMapCircles();
+    var trip = currentTrip();
     if (!trip) return;
     if (trip.mode === "explore") {
       initExplore();

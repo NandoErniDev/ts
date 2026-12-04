@@ -28,9 +28,10 @@
     var header = document.getElementById("site-header");
     if (!header) return;
     var trips = DATA.trips || [];
-    var items = ['<li><a href="index.html">Journeys</a></li>'];
+    var current = currentTripId();
+    var items = ['<li><a href="index.html"' + (current ? "" : ' aria-current="page"') + '>Journeys</a></li>'];
     trips.forEach(function (t) {
-      items.push('<li><a href="' + esc(t.id) + '.html" data-trip="' + esc(t.id) + '">' + esc(t.title) + '</a></li>');
+      items.push('<li><a href="' + esc(t.id) + '.html" data-trip="' + esc(t.id) + '"' + (t.id === current ? ' aria-current="page"' : "") + '>' + esc(t.title) + '</a></li>');
     });
     items.push('<li><a href="https://naerdev.ch/" target="_blank" rel="noopener">naerdev.ch</a></li>');
     var html = '<div class="bar">' +
@@ -84,7 +85,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
     els.forEach(function (el) { io.observe(el); });
   }
 
@@ -219,7 +220,7 @@
     var route = '<section class="route" id="route" data-reveal>' +
       '<div class="wrap">' +
       '<p class="kicker">The route</p>' +
-      '<h2>From Alsace to the sea.</h2>' +
+      '<h2>' + esc(trip.title) + " — the route.</h2>" +
       '<ol class="route-list">' + routeItems + "</ol>" +
       mapHtml +
       "</div></section>";
@@ -284,7 +285,6 @@
   function render() {
     buildHeader();
     initHeader();
-    initReveal();
     var id = currentTripId();
     if (id) {
       var trip = tripById(id);
@@ -294,6 +294,7 @@
         if (trip.mode === "explore" || trip.mode === "editorial") initMap(trip);
       }
     }
+    initReveal();
   }
 
   if (document.readyState === "loading") {
