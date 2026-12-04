@@ -43,10 +43,14 @@
     var btn = document.getElementById("menu-btn");
     var panel = document.getElementById("menu-panel");
     if (btn && panel) {
-      btn.addEventListener("click", function () {
-        var open = panel.hidden;
+      function setMenu(open) {
         panel.hidden = !open;
         btn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+      btn.addEventListener("click", function () { setMenu(panel.hidden); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !panel.hidden) { setMenu(false); btn.focus(); }
       });
     }
   }

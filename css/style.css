@@ -11,7 +11,7 @@
   --surface: #ffffff;
   --ink: #16130f;
   --ink-2: #57504a;
-  --ink-3: #8a8178;
+  --ink-3: #746b63;
   --line: rgba(22, 19, 15, .12);
   --line-strong: rgba(22, 19, 15, .24);
   --gutter: clamp(20px, 4.5vw, 56px);
@@ -170,7 +170,7 @@ ul, ol { padding: 0; list-style: none; }
 
 /* G. Stops --------------------------------------------------------------- */
 .stops { display: grid; gap: clamp(72px, 9vw, 120px); }
-.stop { display: grid; gap: clamp(28px, 4vw, 48px); align-items: start; }
+.stop { display: grid; gap: clamp(28px, 4vw, 48px); align-items: start; scroll-margin-top: calc(var(--header-h) + 8px); }
 @media (min-width: 900px) {
   .stop--split { grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
 }

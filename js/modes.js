@@ -2,11 +2,9 @@
    reduced motion or when GSAP is unavailable. */
 (function () {
   "use strict";
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (!window.gsap) return;
-  var ST = window.ScrollTrigger || (window.gsap && window.gsap.ScrollTrigger);
-  if (!ST) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gsap = window.gsap;
+  var ST = window.ScrollTrigger || (window.gsap && window.gsap.ScrollTrigger);
 
   function currentTrip() {
     var id = document.body ? document.body.getAttribute("data-trip") : null;
@@ -27,7 +25,7 @@
       if (stops[j].country === cc) {
         var el = document.querySelector('.stop[data-stop-index="' + j + '"]');
         if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
           return;
         }
       }
@@ -110,7 +108,7 @@
     wireRouteItems();
     if (document.getElementById("map")) wireMapCircles();
     var trip = currentTrip();
-    if (!trip) return;
+    if (!trip || reduce || !gsap || !ST) return;
     if (trip.mode === "explore") {
       initExplore();
     } else if (trip.mode === "atmospheric") {
