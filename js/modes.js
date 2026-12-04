@@ -38,6 +38,11 @@
     var items = document.querySelectorAll(".route-item");
     items.forEach(function (el) {
       el.style.cursor = "pointer";
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "button");
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jumpToCountry(el.getAttribute("data-cc")); }
+      });
       el.addEventListener("click", function () {
         jumpToCountry(el.getAttribute("data-cc"));
       });
@@ -50,6 +55,12 @@
     var circles = map.querySelectorAll("circle");
     circles.forEach(function (c) {
       c.style.cursor = "pointer";
+      c.setAttribute("tabindex", "0");
+      c.setAttribute("role", "button");
+      c.setAttribute("aria-label", "Jump to " + (c.getAttribute("data-cc") || "country"));
+      c.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jumpToCountry(c.getAttribute("data-cc")); }
+      });
       if (c.getAttribute("data-wired")) return;
       c.setAttribute("data-wired", "1");
       c.addEventListener("click", function () {

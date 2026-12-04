@@ -46,7 +46,7 @@
       btn.addEventListener("click", function () {
         var open = panel.hidden;
         panel.hidden = !open;
-        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
       });
     }
   }

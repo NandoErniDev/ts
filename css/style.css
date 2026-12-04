@@ -292,6 +292,6 @@ body[data-trip="europareise-4"] .opener-title { font-family: var(--font-serif); 
 .hub-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .hub-card h3 { margin-top: 14px; font-size: 22px; letter-spacing: -.02em; }
 .hub-card p { margin-top: 4px; }
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .hub-hero-media { grid-template-columns: repeat(2, 1fr); }
 }
