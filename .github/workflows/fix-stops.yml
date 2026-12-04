@@ -1,0 +1,26 @@
+name: fix-stops
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-stops.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add page gutter to the stop sequence
+        run: |
+          set -euo pipefail
+          sed -i 's/<section class="stops" id="stops" data-reveal>/<section class="wrap stops" id="stops" data-reveal>/' js/app.js
+          grep -q 'class="wrap stops"' js/app.js
+          rm -f .github/workflows/fix-stops.yml
+          git config user.name "site-sync"
+          git config user.email "site-sync@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 1
+          git commit -m "Give the stop sequence the page gutter"
+          git push
