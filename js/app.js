@@ -7,7 +7,7 @@
     s = String(s == null ? "" : s);
     return s.replace(/[&<>"]|'/g, function (c) { return MAP[c]; });
   }
-  function $(sel) { return document.querySelector=(sel); }
+  function $(sel) { return document.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 
   function tripById(id) {
@@ -90,284 +90,215 @@
 
   /* ---------------- map (schematic, driven by the travel sequence) ---- */
   var COUNTRY_SHAPES = {
-    FˆŒŒMHÌ‹LˆÎŒÌN‹ˆNˆLKLLˆ‹N‹ˆ‘NˆLNŒ‹NL‹‹ˆ“ˆNÎˆ‹N‹‹ˆNˆNNMˆÌÍ‹ˆUˆŒÌÎÍMˆ‹ˆˆÎMKÍŒˆMˆ‹ˆTÎˆMKÍÌ‹ÌˆÍ‹NL‹ˆÖˆLNMˆˆL‹Ìˆ‹ˆÒÎˆM‹ˆÌ‹ÍÎ‹ˆNˆŒÍŒˆÎÌˆŒ‹Î‹ˆÒNˆÌˆÌ‹Ì‹ˆˆ‹ÍÌˆ‹‹ˆ‚ˆNÂˆ[˜İ[ÛˆÛİ[TÚ[
-ØÊHÂˆ˜\ˆÈH
-ÓÕS•–WÔÒTTÖØØ×HˆŠKœÜ]
-ˆŠK›X\
-[˜İ[Ûˆ
-
-HÂˆ˜\ˆHHœÜ]
-‹ŠNÂˆ™]\›ˆÜ\œÙQ›Ø]
-VÌJK\œÙQ›Ø]
-VÌWJWNÂˆJNÂˆYˆ
-\Ë›[™İ
-H™]\›ˆÈˆLNˆLNÂˆ˜\ˆHËœ™YXÙJ[˜İ[Ûˆ
-Ë
-HÈ™]\›ˆÈ
-ÈÌNÈK
-HÈË›[™İÂˆ˜\ˆHHËœ™YXÙJ[˜İ[Ûˆ
-Ë
-HÈ™]\›ˆÈ
-ÈÌWNÈK
-HÈË›[™İÂˆ™]\›ˆÈˆNˆHNÂˆBˆ[˜İ[ÛˆZ[X\
-š\
-HÂˆ˜\ˆİÜÈHš\œİÜÈ×NÂˆ˜\ˆÜ™\ˆH×NÂˆİÜË™›Ü‘XXÚ
-[˜İ[Ûˆ
-ÊHÂˆYˆ
-Ü™\‹š[™^ÙŠË˜Ûİ[JH
-HÜ™\‹œ\Ú
-Ë˜Ûİ[JNÂˆJNÂˆ˜\ˆÙ\HHÜ™\‹›X\
-[˜İ[Ûˆ
-ØÊHÈ™]\›ˆÛİ[TÚ[
-ØÊNÈJNÂˆ˜\ˆHÙ\K›X\
-[˜İ[Ûˆ
-JHÂˆ™]\›ˆ
-HÈ“ˆˆ“HŠH
-ÈÑš^Y
-JH
-Èˆˆ
-ÈKÑš^Y
-JNÂˆJKš›Ú[ŠˆŠNÂˆ˜\ˆİ™ÈH	Ïİ™ÈšY]Ğ›ŞHŒLLˆ›ÛOHš[YÈˆ\šXK[X™[H”ØÚ[X]XÈX\ÙˆH›İ\›™^H›İ]H‰È
-Âˆ	Ï™XİHŒˆOHŒˆÚYHŒLˆZYÚHŒLˆš[H˜\ŠK\İ\™˜XÙJH‹Ï‰È
-ÂˆÜ™\‹›X\
-[˜İ[Ûˆ
-ØÊHÂˆ™]\›ˆ	ÏÛYÛÛˆÚ[ÏH‰È
-ÈÓÕS•–WÔÒTTÖØØ×H
-È	Èˆš[H˜\ŠKXXØÙ[\ÛÙ
-Hˆİ›ÚÙOH˜\ŠK[[™K\İ›Û™ÊHˆİ›ÚÙK]ÚYHŒ‹Ï‰ÎÂˆJKš›Ú[ŠˆŠH
-Âˆ	Ï]H‰È
-È
-È	Èˆš[H››Û™Hˆİ›ÚÙOH˜\ŠKXXØÙ[
-Hˆİ›ÚÙK]ÚYHŒÈˆİ›ÚÙKY\Ú\œ˜^OHŒˆKŒˆˆİ›ÚÙK[[™XØ\Hœ›İ[™‹Ï‰È
-ÂˆÙ\K›X\
-[˜İ[Ûˆ
-
-HÂˆ™]\›ˆ	ÏÚ\˜ÛHŞH‰È
-ÈÑš^Y
-JH
-È	ÈˆŞOH‰È
-ÈKÑš^Y
-JH
-È	ÈˆHŒKˆˆš[H˜\ŠKXXØÙ[
-H‹Ï‰ÎÂˆJKš›Ú[ŠˆŠH
-Âˆ	ÏÜİ™Ë	ÎÂˆ™]\›ˆİ™ÎÂˆB‚ˆÊˆKKKKKKKKKKKKKKKHİÜX\šİ\KKKKKKKKKKKKKKKH
-‹Âˆ[˜İ[ÛˆİÜ^YXœ›İÊš\Kİ[
-HÂˆ˜\ˆØÈHš\œİÜÖÚWK˜Ûİ[NÂˆ™]\›ˆ	ÏÛ\ÜÏHœİÜY^YXœ›İÈ‰È
-È\ØÊ›YÑ[[ÚšJØÊJH
-Èˆˆ
-È\ØÊÛİ[S˜[YJØÊJH
-Èˆ0­Èˆ
-È
-H
-ÈJH
-ÈˆÈˆ
-Èİ[
-ÈÜˆÂˆBˆ[˜İ[ÛˆİÜÛÜJš\JHÂˆ˜\ˆÈHš\œİÜÖÚWNÂˆ™]\›ˆ	Ï]ˆÛ\ÜÏHœİÜXÛÜH‰È
-ÂˆİÜ^YXœ›İÊš\Kš\œİÜË›[™İ
-H
-Âˆ	ÏÈÛ\ÜÏHœİÜ]]H‰È
-È\ØÊË›˜[YJH
-ÈÚÏˆˆ
-Âˆ	ÏÛ\ÜÏHœİÜ[›İH‰È
-È\ØÊË››İHˆŠH
-ÈÜˆˆ
-ÂˆÙ]ˆÂˆBˆ[˜İ[ÛˆİÜšYİ\™Jš\JHÂˆ˜\ˆÈHš\œİÜÖÚWNÂˆ˜\ˆH
-ËœİÜÈ	‰ˆËœİÜÖÌJHÈš[NˆŒKšœÈˆNÂˆ™]\›ˆ	ÏšYİ\™HÛ\ÜÏHœİÜ[YYXH[YÈÜ˜ÏH‰È
-È[YÔÜ˜Êš\Ë
-H
-È	Èˆ[H‰È
-È\ØÊË›˜[YJH
-È	ÈˆÚYHŒMŒˆZYÚHŒLÈˆØY[™ÏH›^HˆXÛÙ[™ÏH˜\Ş[˜ÈÙšYİ\™O‰ÎÂˆBˆ[˜İ[ÛˆİÜYYXQšYİ\™Jš\JHÂˆ˜\ˆÈHš\œİÜÖÚWNÂˆ˜\ˆH
-ËœİÜÈ	‰ˆËœİÜÖÌJHÈš[NˆŒKšœÈˆNÂˆ™]\›ˆ	Ï]ˆÛ\ÜÏHœİÜ[YYXH[YÈÜ˜ÏH‰È
-È[YÔÜ˜Êš\Ë
-H
-È	Èˆ[H‰È
-È\ØÊË›˜[YJH
-È	ÈˆÚYHŒMŒˆZYÚHŒLÈˆØY[™ÏH›^HˆXÛÙ[™ÏH˜\Ş[˜ÈÙ]‰ÎÂˆBˆ[˜İ[Ûˆ^[İ]›ÜŠš\JHÂˆYˆ
-HOOHš\™™X]\™R[™^
-H™]\›ˆ™[ÂˆİÚ]Ú
-š\›[ÙJHÂˆØ\ÙH™^Ü™Hˆ™]\›ˆH	HˆOOHÈœÜ]ˆˆœ]ZY]ÂˆØ\ÙH˜][ÜÜ\šXÈˆ™]\›ˆ™œ˜[YHÂˆØ\ÙH˜Ú[™[X]XÈˆ™]\›ˆ™œ˜[YHÂˆØ\ÙH™Y]ÜšX[ˆ™]\›ˆœÜ]ÂˆBˆ™]\›ˆœÜ]ÂˆBˆ[˜İ[ÛˆZÔİÜ
-š\K^[İ]
-HÂˆ˜\ˆÛÈHœİÜÂˆYˆ
-^[İ]OOH™[ŠHÛÈ
-ÏHˆİÜKY[Âˆ[ÙHYˆ
-^[İ]OOHœ]ZY]ŠHÛÈ
-ÏHˆİÜK\]ZY]Âˆ[ÙHYˆ
-^[İ]OOH™œ˜[YHŠHÛÈ
-ÏHˆİÜKYœ˜[YHÂˆ[ÙHÛÈ
-ÏHˆİÜK\Ü]Âˆ˜\ˆYYXHH
-^[İ]OOH™[ŠHÈİÜYYXQšYİ\™Jš\JHˆİÜšYİ\™Jš\JNÂˆ™]\›ˆ	ÏÙXİ[ÛˆÛ\ÜÏH‰È
-ÈÛÈ
-È	Èˆ]K\İÜZ[™^H‰È
-ÈH
-È	È‰È
-ÂˆYYXH
-ÈİÜÛÜJš\JH
-ÂˆÜÙXİ[ÛˆÂˆB‚ˆÊˆKKKKKKKKKKKKKKKH™[™\š[™ÈKKKKKKKKKKKKKKKH
-‹Âˆ[˜İ[Ûˆ™[™\•š\YÙJš\
-HÂˆ˜\ˆš\Ğ[H
-UKš\È×JNÂˆ˜\ˆYHš\Ğ[š[™^ÙŠš\
-NÂˆYˆ
-Yˆ	‰ˆ]š\œ™]ŠHš\œ™]ˆHš\Ğ[ÚYHWNÂˆYˆ
-YH	‰ˆYš\Ğ[›[™İHH	‰ˆ]š\›™^
-Hš\›™^Hš\Ğ[ÚY
-ÈWNÂˆ˜\ˆİÜÈHš\œİÜÈ×NÂˆ˜\ˆİ[HİÜË›[™İÂˆ˜\ˆÛİ[šY\ÈH×NÂˆİÜË™›Ü‘XXÚ
-[˜İ[Ûˆ
-ÊHÂˆYˆ
-Ûİ[šY\Ëš[™^ÙŠË˜Ûİ[JH
-HÛİ[šY\Ëœ\Ú
-Ë˜Ûİ[JNÂˆJNÂˆ˜\ˆ›İ]R][\ÈHÛİ[šY\Ë›X\
-[˜İ[Ûˆ
-ØÊHÂˆ˜\ˆÛİ[HİÜË™š[\Š[˜İ[Ûˆ
-ÊHÈ™]\›ˆË˜Ûİ[HOOHØÎÈJK›[™İÂˆ˜\ˆX™[HÛİ[
-È
-Ûİ[OOHHÈˆXÙHˆˆˆXÙ\ÈŠNÂˆ™]\›ˆ	ÏHÛ\ÜÏHœ›İ]KZ][Hˆ]KXØÏH‰È
-ÈØÈ
-È	ÈÜ[ˆÛ\ÜÏHœ›İ]KXØÈ‰È
-È\ØÊ›YÑ[[ÚšJØÊJH
-Èˆˆ
-È\ØÊÛİ[S˜[YJØÊJH
-È	ÏÜÜ[Ü[ˆÛ\ÜÏHœ›İ]KXÛİ[‰È
-ÈX™[
-È	ÏÜÜ[ÛO‰ÎÂˆJKš›Ú[ŠˆŠNÂ‚ˆ˜\ˆX\[HˆÂˆYˆ
-š\›[ÙHOOH™^Ü™Hˆš\›[ÙHOOH™Y]ÜšX[ŠHÂˆX\[H	Ï]ˆÛ\ÜÏHœ›İ]K[X\ˆYH›X\Ù]‰ÎÂˆB‚ˆ˜\ˆÜ[™\ˆH	ÏÙXİ[ÛˆÛ\ÜÏH›Ü[™\ˆˆYH›Ü[™\ˆˆ]K\™]™X[‰È
-Âˆ	Ï]ˆÛ\ÜÏH›Ü[™\‹[YYXH[YÈÜ˜ÏH‰È
-È\ØÊÛİ™\”Ü˜Êš\
-JH
-È	Èˆ[H‰È
-È\ØÊš\]JH
-È	ÈˆÚYHŒNˆZYÚHŒLŒÙ]‰È
-Âˆ	Ï]ˆÛ\ÜÏH›Ü[™\‹XÛÜH‰È
-Âˆ	ÏÛ\ÜÏHšÚXÚÙ\ˆ•˜]™[›İ\›˜[Ü‰È
-Âˆ	ÏHÛ\ÜÏH›Ü[™\‹]]H‰È
-È\ØÊš\]JH
-ÈÚOˆˆ
-Âˆ	ÏÛ\ÜÏH›Ü[™\‹[Y]HÜ[ˆÛ\ÜÏH›Y]H‰È
-È\ØÊš\YX\ˆˆŠH
-È
-š\™\˜][ÛˆÈˆ0­Èˆ
-È\ØÊš\™\˜][ÛŠHˆˆŠH
-ÈÜÜ[ˆˆ
-Âˆ	ÏÜ[ˆÛ\ÜÏH›Y]H‰È
-Èİ[
-È
-İ[OOHHÈˆXÙHˆˆˆXÙ\ÈŠH
-Èˆ0­Èˆ
-ÈÛİ[šY\Ë›[™İ
-È
-Ûİ[šY\Ë›[™İOOHHÈˆÛİ[HˆˆˆÛİ[šY\ÈŠH
-ÈÜÜ[Üˆˆ
-Âˆ	ÏÛ\ÜÏH›YH‰È
-È\ØÊš\™\ØÜš\[Ûˆš\š[›ÈˆŠH
-ÈÜˆˆ
-Âˆ	ÏÛ\ÜÏHœØÜ›ÛZ[”ØÜ›ÛÜ‰È
-ÂˆÙ]ÜÙXİ[ÛˆÂ‚ˆ˜\ˆ›İ]HH	ÏÙXİ[ÛˆÛ\ÜÏHœ›İ]HˆYHœ›İ]Hˆ]K\™]™X[‰È
-Âˆ	Ï]ˆÛ\ÜÏHÜ˜\‰È
-Âˆ	ÏÛ\ÜÏHšÚXÚÙ\ˆ•H›İ]OÜ‰È
-Âˆ	Ï‘œ›ÛH[ØXÙHÈHÙXKÚ‰È
-Âˆ	ÏÛÛ\ÜÏHœ›İ]K[\İ‰È
-È›İ]R][\È
-ÈÛÛˆˆ
-ÂˆX\[
-ÂˆÙ]ÜÙXİ[ÛˆÂ‚ˆ˜\ˆ˜XİÈH	ÏÛ\ÜÏH™˜XİÈ‰È
-Âˆ	Ï]–YX\Ù‰È
-È\ØÊš\YX\ˆ¸ %ŠH
-ÈÙÙ]ˆˆ
-Âˆ	Ï]‘\˜][ÛÙ‰È
-È\ØÊš\™\˜][Ûˆ¸ %ŠH
-ÈÙÙ]ˆˆ
-Âˆ	Ï]Ûİ[šY\ÏÙ‰È
-ÈÛİ[šY\Ë›[™İ
-ÈÙÙ]ˆˆ
-Âˆ	Ï]”XÙ\ÏÙ‰È
-Èİ[
-ÈÙÙ]ˆˆ
-ÂˆÙˆÂ‚ˆ˜\ˆ[›ÈH	ÏÙXİ[ÛˆÛ\ÜÏHš[›ÈˆYHš[›Èˆ]K\™]™X[‰È
-Âˆ	Ï]ˆÛ\ÜÏHÜ˜\‰È
-Âˆ	ÏÛ\ÜÏHšÚXÚÙ\ˆ•H›İ\›™^OÜ‰È
-Âˆ	ÏÛ\ÜÏH›YHˆİ[OH›X^]ÚY››Û™H‰È
-È\ØÊš\š[›Èš\™\ØÜš\[ÛˆˆŠH
-ÈÜˆˆ
-Âˆ˜XİÈ
-ÂˆÙ]ÜÙXİ[ÛˆÂ‚ˆ˜\ˆİÜÒ[H	ÏÙXİ[ÛˆÛ\ÜÏHœİÜÈˆYHœİÜÈˆ]K\™]™X[‰È
-ÂˆİÜË›X\
-[˜İ[Ûˆ
-ËJHÈ™]\›ˆZÔİÜ
-š\K^[İ]›ÜŠš\JJNÈJKš›Ú[ŠˆŠH
-ÂˆÜÙXİ[ÛˆÂ‚ˆ˜\ˆÛÜÚ[™ÈH	ÏÙXİ[ÛˆÛ\ÜÏH˜ÛÜÚ[™Èˆ]K\™]™X[‰È
-Âˆ	Ï]ˆÛ\ÜÏHÜ˜\‰È
-Âˆ	ÏÛ\ÜÏHšÚXÚÙ\ˆ•[[™^[YOÜ‰È
-Âˆ	ÏÛ\ÜÏH˜ÛÜÚ[™Ë[[™H‰È
-È\ØÊš\˜ÛÜÚ[™ÈˆŠH
-ÈÜˆˆ
-ÂˆÙ]ÜÙXİ[ÛˆÂ‚ˆ˜\ˆ[™[šÜÈH	ÏHÛ\ÜÏH™[™[[šÈˆ™YHš[™^š[[›İ\›™^\ÏØO‰È
-Âˆ	ÏHÛ\ÜÏH™[™[[šÈˆ™YHšÎ‹ËÛ˜Y\™]‹˜ÚÈˆ\™Ù]H—Ø›[šÈˆ™[H››ÛÜ[™\ˆ›˜Y\™]‹˜ÚØO‰ÎÂˆYˆ
-š\œ™]ŠH[™[šÜÈ
-ÏH	ÏHÛ\ÜÏH™[™[[šÈˆ™YH‰È
-È\ØÊš\œ™]‹šY
-H
-È	Ëš[‰È
-È\ØÊš\œ™]‹]JH
-ÈØOˆÂˆYˆ
-š\›™^
-H[™[šÜÈ
-ÏH	ÏHÛ\ÜÏH™[™[[šÈˆ™YH‰È
-È\ØÊš\›™^šY
-H
-È	Ëš[‰È
-È\ØÊš\›™^]JH
-ÈØOˆÂ‚ˆ˜\ˆYÙHHÜ[™\ˆ
-È›İ]H
-È[›È
-ÈİÜÒ[
-ÈÛÜÚ[™È
-Âˆ	ÏÙXİ[ÛˆÛ\ÜÏH™[™‰È
-Âˆ	Ï]ˆÛ\ÜÏHÜ˜\‰È
-Âˆ	ÏÛ\ÜÏHšÚXÚÙ\ˆ“[Ü™H›İ\›™^\ÏÜ‰È
-Âˆ	Ï]ˆÛ\ÜÏH™[™[[šÜÈ‰È
-È[™[šÜÈ
-ÈÙ]ˆˆ
-ÂˆÙ]ÜÙXİ[ÛˆÂ‚ˆ™]\›ˆYÙNÂˆB‚ˆ[˜İ[Ûˆ[š]X\
-š\
-HÂˆ˜\ˆX\[HØİ[Y[™Ù][[Y[RY
-›X\ŠNÂˆYˆ
-[X\[
-H™]\›ÂˆX\[š[›™\’SHZ[X\
-š\
-NÂˆ˜\ˆÜ™\ˆH×NÂˆ
-š\œİÜÈ×JK™›Ü‘XXÚ
-[˜İ[Ûˆ
-ÊHÈYˆ
-Ü™\‹š[™^ÙŠË˜Ûİ[JH
-HÜ™\‹œ\Ú
-Ë˜Ûİ[JNÈJNÂˆX\[œ]Y\TÙ[XİÜ[
-˜Ú\˜ÛHŠK™›Ü‘XXÚ
-[˜İ[Ûˆ
-ËJHÈËœÙ]]šX]J™]KXØÈ‹Ü™\–ÚWJNÈJNÂˆB‚ˆ[˜İ[Ûˆİ\œ™[š\Y
+    FR: "20,55 32,52 38,60 30,68 18,64",
+    LU: "40,50 45,48 50,52 46,58",
+    BE: "44,50 58,48 62,58 52,64",
+    NL: "58,48 78,46 82,58 66,64",
+    DE: "58,58 80,56 84,70 64,74",
+    AT: "30,40 40,38 44,48 34,56",
+    IT: "40,38 55,34 60,46 44,56",
+    ES: "55,34 72,32 76,44 58,50",
+    CZ: "50,58 64,56 68,66 52,72",
+    SK: "56,66 68,64 72,74 58,78",
+    HU: "60,64 74,62 78,72 62,78",
+    SI: "68,72 84,70 86,80 70,84",
+    HR: "66,74 80,72 82,84 66,86"
+  };
+  function countryPoint(cc) {
+    var pts = (COUNTRY_SHAPES[cc] || "").split(" ").map(function (p) {
+      var a = p.split(",");
+      return [parseFloat(a[0]), parseFloat(a[1])];
+    });
+    if (!pts.length) return { x: 50, y: 50 };
+    var x = pts.reduce(function (s, p) { return s + p[0]; }, 0) / pts.length;
+    var y = pts.reduce(function (s, p) { return s + p[1]; }, 0) / pts.length;
+    return { x: x, y: y };
+  }
+  function buildMap(trip) {
+    var stops = trip.stops || [];
+    var order = [];
+    stops.forEach(function (s) {
+      if (order.indexOf(s.country) < 0) order.push(s.country);
+    });
+    var seq = order.map(function (cc) { return countryPoint(cc); });
+    var d = seq.map(function (p, i) {
+      return (i ? "L " : "M ") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+    }).join(" ");
+    var svg = '<svg viewBox="0 0 100 100" role="img" aria-label="Schematic map of the journey route">' +
+      '<rect x="0" y="0" width="100" height="100" fill="var(--surface)"/>' +
+      order.map(function (cc) {
+        return '<polygon points="' + COUNTRY_SHAPES[cc] + '" fill="var(--accent-soft)" stroke="var(--line-strong)" stroke-width="0.4"/>';
+      }).join("") +
+      '<path d="' + d + '" fill="none" stroke="var(--accent)" stroke-width="0.7" stroke-dasharray="2 1.2" stroke-linecap="round"/>' +
+      seq.map(function (p) {
+        return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="1.6" fill="var(--accent)"/>';
+      }).join("") +
+      '</svg>';
+    return svg;
+  }
 
-HÂˆYˆ
-Øİ[Y[˜›ÙH	‰ˆØİ[Y[˜›ÙK™Ù]]šX]J™]K]š\ŠJHÂˆ™]\›ˆØİ[Y[˜›ÙK™Ù]]šX]J™]K]š\ŠNÂˆBˆ˜\ˆHHÊÏÉ—J]š\JØK^ŒNKWJÊKË™^XÊÚ[™İË›ØØ][Û‹œÙX\˜Ú
-NÂˆYˆ
-JH™]\›ˆVÌ—NÂˆ™]\›ˆ[ÂˆB‚ˆ[˜İ[Ûˆ™[™\Š
-HÂˆZ[XY\Š
-NÂˆ[š]XY\Š
-NÂˆ[š]™]™X[
+  /* ---------------- stop markup ---------------- */
+  function stopEyebrow(trip, i, total) {
+    var cc = trip.stops[i].country;
+    return '<p class="stop-eyebrow">' + esc(flagEmoji(cc)) + " " + esc(countryName(cc)) + " Â· " + (i + 1) + " / " + total + "</p>";
+  }
+  function stopCopy(trip, i) {
+    var s = trip.stops[i];
+    return '<div class="stop-copy">' +
+      stopEyebrow(trip, i, trip.stops.length) +
+      '<h3 class="stop-title">' + esc(s.name) + "</h3>" +
+      '<p class="stop-note">' + esc(s.note || "") + "</p>" +
+      "</div>";
+  }
+  function stopFigure(trip, i) {
+    var s = trip.stops[i];
+    var p = (s.photos && s.photos[0]) || { file: "01.jpg" };
+    return '<figure class="stop-media"><img src="' + imgSrc(trip, s, p) + '" alt="' + esc(s.name) + '" width="1600" height="1067" loading="lazy" decoding="async"></figure>';
+  }
+  function stopMediaFigure(trip, i) {
+    var s = trip.stops[i];
+    var p = (s.photos && s.photos[0]) || { file: "01.jpg" };
+    return '<div class="stop-media"><img src="' + imgSrc(trip, s, p) + '" alt="' + esc(s.name) + '" width="1600" height="1067" loading="lazy" decoding="async"></div>';
+  }
+  function layoutFor(trip, i) {
+    if (i === trip.featureIndex) return "full";
+    switch (trip.mode) {
+      case "explore": return i % 2 === 0 ? "split" : "quiet";
+      case "atmospheric": return "frame";
+      case "cinematic": return "frame";
+      case "editorial": return "split";
+    }
+    return "split";
+  }
+  function mkStop(trip, i, layout) {
+    var cls = "stop";
+    if (layout === "full") cls += " stop--full";
+    else if (layout === "quiet") cls += " stop--quiet";
+    else if (layout === "frame") cls += " stop--frame";
+    else cls += " stop--split";
+    var media = (layout === "full") ? stopMediaFigure(trip, i) : stopFigure(trip, i);
+    return '<section class="' + cls + '" data-stop-index="' + i + '">' +
+      media + stopCopy(trip, i) +
+      "</section>";
+  }
 
-NÂˆ˜\ˆYHİ\œ™[š\Y
+  /* ---------------- rendering ---------------- */
+  function renderTripPage(trip) {
+    var tripsAll = (DATA.trips || []);
+    var idx = tripsAll.indexOf(trip);
+    if (idx > 0 && !trip.prev) trip.prev = tripsAll[idx - 1];
+    if (idx >= 0 && idx < tripsAll.length - 1 && !trip.next) trip.next = tripsAll[idx + 1];
+    var stops = trip.stops || [];
+    var total = stops.length;
+    var countries = [];
+    stops.forEach(function (s) {
+      if (countries.indexOf(s.country) < 0) countries.push(s.country);
+    });
+    var routeItems = countries.map(function (cc) {
+      var count = stops.filter(function (s) { return s.country === cc; }).length;
+      var label = count + (count === 1 ? " place" : " places");
+      return '<li class="route-item" data-cc="' + cc + '"><span class="route-cc">' + esc(flagEmoji(cc)) + " " + esc(countryName(cc)) + '</span><span class="route-count">' + label + '</span></li>';
+    }).join("");
 
-NÂˆYˆ
-Y
-HÂˆ˜\ˆš\Hš\RY
-Y
-NÂˆYˆ
-š\
-HÂˆ˜\ˆXZ[ˆHØİ[Y[™Ù][[Y[RY
-›XZ[ˆŠNÂˆYˆ
-XZ[ŠHXZ[‹š[›™\’SH™[™\•š\YÙJš\
-NÂˆYˆ
-š\›[ÙHOOH™^Ü™Hˆš\›[ÙHOOH™Y]ÜšX[ŠH[š]X\
-š\
-NÂˆBˆBˆB‚ˆYˆ
-Øİ[Y[œ™XYTİ]HOOH›ØY[™ÈŠHÂˆØİ[Y[˜Y]™[\İ[™\Š‘ÓPÛÛ[ØYY‹™[™\ŠNÂˆH[ÙHÂˆ™[™\Š
-NÂˆBŸJJ
-NÂ
+    var mapHtml = "";
+    if (trip.mode === "explore" || trip.mode === "editorial") {
+      mapHtml = '<div class="route-map" id="map"></div>';
+    }
+
+    var opener = '<section class="opener" id="opener" data-reveal>' +
+      '<div class="opener-media"><img src="' + esc(coverSrc(trip)) + '" alt="' + esc(trip.title) + '" width="1800" height="1200"></div>' +
+      '<div class="opener-copy">' +
+      '<p class="kicker">Travel journal</p>' +
+      '<h1 class="opener-title">' + esc(trip.title) + "</h1>" +
+      '<p class="opener-meta"><span class="meta">' + esc(trip.year || "") + (trip.duration ? " Â· " + esc(trip.duration) : "") + "</span>" +
+      '<span class="meta">' + total + (total === 1 ? " place" : " places") + " Â· " + countries.length + (countries.length === 1 ? " country" : " countries") + "</span></p>" +
+      '<p class="lede">' + esc(trip.description || trip.intro || "") + "</p>" +
+      '<p class="scroll-hint">Scroll</p>' +
+      "</div></section>";
+
+    var route = '<section class="route" id="route" data-reveal>' +
+      '<div class="wrap">' +
+      '<p class="kicker">The route</p>' +
+      '<h2>From Alsace to the sea.</h2>' +
+      '<ol class="route-list">' + routeItems + "</ol>" +
+      mapHtml +
+      "</div></section>";
+
+    var facts = '<dl class="facts">' +
+      '<div><dt>Year</dt><dd>' + esc(trip.year || "â€”") + "</dd></div>" +
+      '<div><dt>Duration</dt><dd>' + esc(trip.duration || "â€”") + "</dd></div>" +
+      '<div><dt>Countries</dt><dd>' + countries.length + "</dd></div>" +
+      '<div><dt>Places</dt><dd>' + total + "</dd></div>" +
+      "</dl>";
+
+    var intro = '<section class="intro" id="intro" data-reveal>' +
+      '<div class="wrap">' +
+      '<p class="kicker">The journey</p>' +
+      '<p class="lede" style="max-width:none">' + esc(trip.intro || trip.description || "") + "</p>" +
+      facts +
+      "</div></section>";
+
+    var stopsHtml = '<section class="stops" id="stops" data-reveal>' +
+      stops.map(function (s, i) { return mkStop(trip, i, layoutFor(trip, i)); }).join("") +
+      "</section>";
+
+    var closing = '<section class="closing" data-reveal>' +
+      '<div class="wrap">' +
+      '<p class="kicker">Until next time</p>' +
+      '<p class="closing-line">' + esc(trip.closing || "") + "</p>" +
+      "</div></section>";
+
+    var endLinks = '<a class="end-link" href="index.html">All journeys</a>' +
+      '<a class="end-link" href="https://naerdev.ch/" target="_blank" rel="noopener">naerdev.ch</a>';
+    if (trip.prev) endLinks += '<a class="end-link" href="' + esc(trip.prev.id) + '.html">' + esc(trip.prev.title) + "</a>";
+    if (trip.next) endLinks += '<a class="end-link" href="' + esc(trip.next.id) + '.html">' + esc(trip.next.title) + "</a>";
+
+    var page = opener + route + intro + stopsHtml + closing +
+      '<section class="end">' +
+      '<div class="wrap">' +
+      '<p class="kicker">More journeys</p>' +
+      '<div class="end-links">' + endLinks + "</div>" +
+      "</div></section>";
+
+    return page;
+  }
+
+  function initMap(trip) {
+    var mapEl = document.getElementById("map");
+    if (!mapEl) return;
+    mapEl.innerHTML = buildMap(trip);
+    var order = [];
+    (trip.stops || []).forEach(function (s) { if (order.indexOf(s.country) < 0) order.push(s.country); });
+    mapEl.querySelectorAll("circle").forEach(function (c, i) { c.setAttribute("data-cc", order[i]); });
+  }
+
+  function currentTripId() {
+    if (document.body && document.body.getAttribute("data-trip")) {
+      return document.body.getAttribute("data-trip");
+    }
+    var m = /([?&])trip=([a-z0-9-]+)/.exec(window.location.search);
+    if (m) return m[2];
+    return null;
+  }
+
+  function render() {
+    buildHeader();
+    initHeader();
+    initReveal();
+    var id = currentTripId();
+    if (id) {
+      var trip = tripById(id);
+      if (trip) {
+        var main = document.getElementById("main");
+        if (main) main.innerHTML = renderTripPage(trip);
+        if (trip.mode === "explore" || trip.mode === "editorial") initMap(trip);
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
