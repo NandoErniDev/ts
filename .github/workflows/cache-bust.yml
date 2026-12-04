@@ -1,0 +1,30 @@
+name: cache-bust
+on:
+  push:
+    paths:
+      - '.github/workflows/cache-bust.yml'
+permissions:
+  contents: write
+jobs:
+  bust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Version asset URLs
+        run: |
+          set -euo pipefail
+          sed -i 's|href="css/style.css"|href="css/style.css?v=2"|' index.html europareise-1.html europareise-2.html europareise-3.html europareise-4.html
+          sed -i 's|src="js/app.js"|src="js/app.js?v=2"|' index.html europareise-1.html europareise-2.html europareise-3.html europareise-4.html
+          sed -i 's|src="js/modes.js"|src="js/modes.js?v=2"|' europareise-1.html europareise-2.html europareise-3.html europareise-4.html
+          grep -q 'style.css?v=2' index.html
+          grep -q 'app.js?v=2' index.html
+          grep -q 'modes.js?v=2' europareise-1.html
+          rm -f .github/workflows/cache-bust.yml
+          git config user.name "site-sync"
+          git config user.email "site-sync@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 1
+          git commit -m "Version asset URLs to bypass stale browser caches"
+          git push
