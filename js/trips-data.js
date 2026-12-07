@@ -1028,6 +1028,7 @@ window.TRIPS_DATA = {
   "DE": "Germany",
   "FR": "France",
   "HR": "Croatia",
+  "HU": "Hungary",
   "IT": "Italy",
   "LU": "Luxembourg",
   "MC": "Monaco",
