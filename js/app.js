@@ -134,16 +134,6 @@
       return;
     }
     observeOnce(els, function (el) {
-      var kind = el.getAttribute("data-reveal");
-      /* Show the mat at once; fade the bitmap in when it is available. */
-      if (kind === "mask" || kind === "wipe") {
-        var img = el.querySelector("img");
-        if (img && !img.complete) {
-          img.style.opacity = "0";
-          img.addEventListener("load", function () { img.style.opacity = ""; }, { once: true });
-          img.addEventListener("error", function () { img.style.opacity = "0"; }, { once: true });
-        }
-      }
       el.classList.add("is-in");
     }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
   }
