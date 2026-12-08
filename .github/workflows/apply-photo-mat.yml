@@ -1,0 +1,25 @@
+name: Apply photo mat removal
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apply-photo-mat.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch files
+        run: python3 .github/scripts/apply-photo-mat.py
+      - name: Commit the result and drop the helper
+        run: |
+          set -euo pipefail
+          git config user.name "naerdev"
+          git config user.email "noreply@naerdev.ch"
+          git rm -q .github/workflows/apply-photo-mat.yml .github/scripts/apply-photo-mat.py
+          git add -A
+          git diff --cached --stat
+          git commit -m "Remove the grey placeholder mat from journey photos" -m "Photos now reveal straight from the page instead of through a grey panel." -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git push
